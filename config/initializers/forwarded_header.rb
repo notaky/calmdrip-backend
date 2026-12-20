@@ -14,6 +14,6 @@ end
 if ENV["RENDER"] == "true"
   Rails.application.config.middleware.insert_before(
     ActionDispatch::RemoteIp,
-    RemoveForwardedHeader
+    RemoveForwardedHeader,
   )
 end
