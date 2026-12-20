@@ -17,15 +17,6 @@ test:
   database: api_test
   password: password
 
-# # AWS用DB設定
-# production:
-#   <<: *default
-#   database: calmdrip_production
-#   url: <%= Rails.application.credentials.production.database_url %>
-
-# render用DB設定
 production:
-  adapter: postgresql
-  encoding: unicode
-  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  <<: *default
   url: <%= ENV.fetch("DATABASE_URL").to_json if Rails.env.production? %>
