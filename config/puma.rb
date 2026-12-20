@@ -3,8 +3,18 @@ threads threads_count, threads_count
 environment ENV.fetch("RAILS_ENV") { "development" }
 plugin :tmp_restart
 
-app_root = File.expand_path("..", __dir__)
-bind "unix://#{app_root}/tmp/sockets/puma.sock"
+# renderデプロイ用の設定
+if ENV["RENDER"] == "true"
+  port_number = ENV.fetch("PORT", "10000")
+  bind "tcp://0.0.0.0:#{port_number}"
+else
+  app_root = File.expand_path("..", __dir__)
+  bind "unix://#{app_root}/tmp/sockets/puma.sock"
+end
+
+# # awsデプロイ用の設定
+# app_root = File.expand_path("..", __dir__)
+# bind "unix://#{app_root}/tmp/sockets/puma.sock"
 
 # # This configuration file will be evaluated by Puma. The top-level methods that
 # # are invoked here are part of Puma's configuration DSL. For more information
