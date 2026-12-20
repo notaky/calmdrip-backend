@@ -21,6 +21,9 @@ Rails.application.configure do
   # Store uploaded files on the local file system (see config/storage.yml for options).
   config.active_storage.service = :local
 
+  # Renderは、リクエストをPumaに転送する前にTLSを終了する。
+  config.assume_ssl = ENV["RENDER"] == "true"
+
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
   # config.assume_ssl = true
 
@@ -38,7 +41,7 @@ Rails.application.configure do
   config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "info")
 
   # Prevent health checks from clogging up the logs.
-  config.silence_healthcheck_path = "/up"
+  config.silence_healthcheck_path = "/api/v1/health_check"
 
   # Don't log any deprecations.
   config.active_support.report_deprecations = false
